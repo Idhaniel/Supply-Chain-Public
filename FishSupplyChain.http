@@ -1,0 +1,230 @@
+@FishSupplyChain_HostAddress = http://localhost:5137
+
+////////////////////AUTHENTICATION////////////////////
+// Sign Up 
+POST {{FishSupplyChain_HostAddress}}/api/auth/signup
+Accept: application/json
+Content-Type: application/json
+
+{
+  "email": "zachdexter@outlook.com",
+  "password": "zachdexter",
+  "firstName": "zach",
+  "lastName": "dexter"
+}
+###
+
+// Sign In 
+POST {{FishSupplyChain_HostAddress}}/api/auth/signin
+Accept: application/json
+Content-Type: application/json
+
+{
+  "email": "lelouch@gmail.com",
+  "password": "lelouch"
+}
+###
+
+// Verify Email
+GET {{FishSupplyChain_HostAddress}}/api/auth/verify-email?token=FLgjMbmkVt4XBOVCSKL7PYyXyd4ETM2NzYsnKfQDSSODuOQHh3C32gDz86T2fdPsOGbSQTmSx2R82t56YzphrA%3D%3D
+Accept: application/json
+Content-Type: application/json
+###
+
+// Refresh Token
+POST {{FishSupplyChain_HostAddress}}/api/auth/refresh
+Accept: application/json
+Content-Type: application/json
+###
+
+// Logout
+GET {{FishSupplyChain_HostAddress}}/api/auth/logout
+Accept: application/json
+Content-Type: application/json
+###
+
+// Resend Verification Email
+POST {{FishSupplyChain_HostAddress}}/api/auth/resend-verification
+Accept: application/json
+Content-Type: application/json
+
+{
+  "email": "moyin@gmail.com"
+}
+###
+
+// Forgot Password
+POST {{FishSupplyChain_HostAddress}}/api/auth/forgot-password
+Accept: application/json
+Content-Type: application/json
+
+{
+  "email": "iyohajoy@gmail.com"
+}
+###
+
+// Reset Password
+POST {{FishSupplyChain_HostAddress}}/api/auth/reset-password
+Accept: application/json
+Content-Type: application/json
+
+{
+  "token": "JvzKWQl46tgR40Qrj3DRO8ml7KbhH0iiBiu5nodXF8DAazzpqvDeB%2FhU8%2BmVIDZG6sWU0O7bN2PKWHg4I9s5sA%3D%3D.",
+  "newPassword": "newPassword"
+}
+###
+
+//////////////////CONTRACTS////////////////////
+// Assign Role
+POST {{FishSupplyChain_HostAddress}}/api/contract/assign
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiIxMCIsImVtYWlsIjoibGVsb3VjaEBnbWFpbC5jb20iLCJuYmYiOjE3NjU0NzgyMzcsImV4cCI6MTc2NTUxNDIzNywiaWF0IjoxNzY1NDc4MjM3LCJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjUxMzciLCJhdWQiOiJodHRwOi8vbG9jYWxob3N0OjUxMzcifQ.nSNdHwanR6I9aga_PoU4qZwnp-vCIRDueE5g97OGSy0
+
+{
+  "participant": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+  "role": "2"
+}
+
+###
+
+// Create shipment
+POST {{FishSupplyChain_HostAddress}}/api/shipments
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiIzMSIsImVtYWlsIjoibW95aW5AZ21haWwuY29tIiwibmJmIjoxNzU3Njg2ODU4LCJleHAiOjE3NTc2ODg2NTgsImlhdCI6MTc1NzY4Njg1OCwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTM3IiwiYXVkIjoiaHR0cDovL2xvY2FsaG9zdDo1MTM3In0.3l_OKG5BA9x6tcD7UPASlHn3OkPiQIOu_HLDqJGbNmI
+
+{
+  "pondId": 6,
+  "startTime": "2025-08-06T12:34:56Z",
+  "endTime": "2025-09-15T10:00:00Z",
+  "weight": 150.5,
+  "price": 5.2,
+  "notes": "Harvested at sunrise, quality grade A, Catfish",
+  "harvestTime": "2025-09-12T07:30:00Z"
+}
+###
+// Get shipment document
+GET {{FishSupplyChain_HostAddress}}/api/shipments/doc?cid=QmUTx7f24C3mEchuNw6Z5kjuchGuon1rqqTFF81Vd1gwBT
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiIzMSIsImVtYWlsIjoibW95aW5AZ21haWwuY29tIiwibmJmIjoxNzU3Njg3OTU5LCJleHAiOjE3NTc2ODk3NTksImlhdCI6MTc1NzY4Nzk1OSwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTM3IiwiYXVkIjoiaHR0cDovL2xvY2FsaG9zdDo1MTM3In0.nURgJxxiyC0HeNiqMXcOS-8hNkNu3D4--LUoY0r_t04
+
+###
+// Verify via QR
+GET {{FishSupplyChain_HostAddress}}/api/shipments/verify?shipmentId=4&cid=QmYEJxd9iDxokgVTmwMRFdZsmsfs1A5VnwYiLadriCFrP2
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiIzMSIsImVtYWlsIjoibW95aW5AZ21haWwuY29tIiwibmJmIjoxNzU3ODc4ODU2LCJleHAiOjE3NTc5MTQ4NTYsImlhdCI6MTc1Nzg3ODg1NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTM3IiwiYXVkIjoiaHR0cDovL2xvY2FsaG9zdDo1MTM3In0.3_znUv2SnmMhwoMJHyxq1UXD4dEFrusU5KaoKhGYuKo
+
+###
+
+// Record shipment
+POST {{FishSupplyChain_HostAddress}}/api/contract/record
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI1IiwiZW1haWwiOiJsdW1hbmlAZ21haWwuY29tIiwibmJmIjoxNzUzNTY0ODEzLCJleHAiOjE3NTM1NjY2MTMsImlhdCI6MTc1MzU2NDgxMywiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTM3IiwiYXVkIjoiaHR0cDovL2xvY2FsaG9zdDo1MTM3In0.zpsmcqQclVUqH-4PhK5YqxvCpW1DRM4vUU0sTxTl1ZQ
+
+{
+  "shipmentHash": "0x736869706d656e74303031000000000000000000000000000000000000000000",
+  "price": 4
+}
+
+###
+
+// Pay for shipment
+POST {{FishSupplyChain_HostAddress}}/api/contract/pay
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiIxMCIsImVtYWlsIjoibGVsb3VjaEBnbWFpbC5jb20iLCJuYmYiOjE3NjU0NzgyMzcsImV4cCI6MTc2NTUxNDIzNywiaWF0IjoxNzY1NDc4MjM3LCJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjUxMzciLCJhdWQiOiJodHRwOi8vbG9jYWxob3N0OjUxMzcifQ.nSNdHwanR6I9aga_PoU4qZwnp-vCIRDueE5g97OGSy0
+
+{
+  "shipmentId": 5,
+  "amount": 10
+}
+
+###
+
+// Get Count of Shipment
+GET {{FishSupplyChain_HostAddress}}/api/contract/shipment
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiIxMCIsImVtYWlsIjoibGVsb3VjaEBnbWFpbC5jb20iLCJuYmYiOjE3NjU0NzgyMzcsImV4cCI6MTc2NTUxNDIzNywiaWF0IjoxNzY1NDc4MjM3LCJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjUxMzciLCJhdWQiOiJodHRwOi8vbG9jYWxob3N0OjUxMzcifQ.nSNdHwanR6I9aga_PoU4qZwnp-vCIRDueE5g97OGSy0
+
+###
+
+// Get Hash of Shipment
+GET {{FishSupplyChain_HostAddress}}/api/contract/shipment/hash/2
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiIzMSIsImVtYWlsIjoibW95aW5AZ21haWwuY29tIiwibmJmIjoxNzU3Njg3OTU5LCJleHAiOjE3NTc2ODk3NTksImlhdCI6MTc1NzY4Nzk1OSwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTM3IiwiYXVkIjoiaHR0cDovL2xvY2FsaG9zdDo1MTM3In0.nURgJxxiyC0HeNiqMXcOS-8hNkNu3D4--LUoY0r_t04
+
+###
+
+// Get Price of Shipment
+GET {{FishSupplyChain_HostAddress}}/api/contract/shipment/price/2
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiIyOCIsImVtYWlsIjoiYmVuaXRhQGdtYWlsLmNvbSIsIm5iZiI6MTc1NzY4ODc5MywiZXhwIjoxNzU3NjkwNTkzLCJpYXQiOjE3NTc2ODg3OTMsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6NTEzNyIsImF1ZCI6Imh0dHA6Ly9sb2NhbGhvc3Q6NTEzNyJ9.M9SxCm2YnhUyIwBeCsfnkHXsxsKA-rKBbWcLjik6YRg
+
+###
+
+// Get Shipment
+GET {{FishSupplyChain_HostAddress}}/api/contract/shipment/5
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiIxMCIsImVtYWlsIjoibGVsb3VjaEBnbWFpbC5jb20iLCJuYmYiOjE3NjU0NzgyMzcsImV4cCI6MTc2NTUxNDIzNywiaWF0IjoxNzY1NDc4MjM3LCJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjUxMzciLCJhdWQiOiJodHRwOi8vbG9jYWxob3N0OjUxMzcifQ.nSNdHwanR6I9aga_PoU4qZwnp-vCIRDueE5g97OGSy0
+
+###
+
+// Get Role
+GET {{FishSupplyChain_HostAddress}}/api/contract/role/0xd3EAea2B061217bEc3C05730F5036794b4630621
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiIyOCIsImVtYWlsIjoiYmVuaXRhQGdtYWlsLmNvbSIsIm5iZiI6MTc1ODQ3ODYxMCwiZXhwIjoxNzU4NTE0NjEwLCJpYXQiOjE3NTg0Nzg2MTAsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6NTEzNyIsImF1ZCI6Imh0dHA6Ly9sb2NhbGhvc3Q6NTEzNyJ9.pv2W5JfBE5rn7FaMJZU8OK_40tJZZqDrEeN8CUu4xKU
+
+###
+
+///////////////////////Users Profile///////////////////////
+// Update User Profile
+PATCH {{FishSupplyChain_HostAddress}}/api/users/profile
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer 
+
+{
+  "firstname": "UpdatedFirstName",
+  "lastname": "UpdatedLastName"
+}
+###
+
+// Change Password
+PATCH {{FishSupplyChain_HostAddress}}/api/users/change-password
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer
+
+{
+  "currentPassword": "currentPassword",
+  "newPassword": "newPassword",
+  "confirmNewPassword": "confirmNewPassword"
+}
+###
+
+POST {{FishSupplyChain_HostAddress}}/api/shipments/record
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiIxMCIsImVtYWlsIjoibGVsb3VjaEBnbWFpbC5jb20iLCJuYmYiOjE3NjU0NzgyMzcsImV4cCI6MTc2NTUxNDIzNywiaWF0IjoxNzY1NDc4MjM3LCJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjUxMzciLCJhdWQiOiJodHRwOi8vbG9jYWxob3N0OjUxMzcifQ.nSNdHwanR6I9aga_PoU4qZwnp-vCIRDueE5g97OGSy0
+
+{
+    "Supplier": "Lamperouge",
+    "Commodity": "Salad",
+    "Mode": "Road",
+    "Origin": "Lagos",
+    "Destination": "Abuja",
+    "TimeInitiated": "2025-12-11T14:00:00Z",
+    "Price": 10,
+    "Notes": "Harvested in the morning",
+    "TrackingId": "TRACK 567",
+    "ShipmentTrail": 2
+}

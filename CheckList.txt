@@ -1,0 +1,16 @@
+Make sure shipment Ids are never negative .. Done
+Handle contract errors .. Done
+Handle contract events .. Done
+Make roles text-based .. Done
+Add more authentication schemes 
+Allow for user profile pictures
+Confirm password .. Done
+Reset password .. Done
+Verify Email .. Done
+Add roles to user tables
+Set up MQTT Client and Broker .. Done
+Securely save private keys .. Done
+Link to IPFS .. Done
+QR Code .. Done
+Clean and organize streams from sensors .. Done
+Web socket connections??? .. Done
